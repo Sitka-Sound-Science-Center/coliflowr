@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/coliflowr_banner.png" alt="coliflowr" width="700">
+  <img src="docs/images/coliflowr-banner.png" alt="coliflowr" width="700">
 </p>
 
 # coliflowr: colluvium to debris-flow runout at the regional scale
