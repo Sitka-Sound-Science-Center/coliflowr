@@ -18,6 +18,7 @@ from scipy.optimize import curve_fit
 from model.slope_and_aspect import slope_aspect
 from model.infinite_slope import infinite_slope
 from model.raster_io import save_raster
+from model.soil_depth import soil_depth_model
 
 
 def logistic(x, L, k, x0):
@@ -57,15 +58,23 @@ def load_initiation_inputs(cfg):
     # Calculate Slope
     slope = slope_aspect(z, x_cellsize, y_cellsize)   # slope (degrees)
 
-    ## Load Colluvium Depth Raster
+    ## Load or Create Colluvium Depth Raster
     soil_depth_path = Path(paths["soil_depth"])
-    if not soil_depth_path.exists():
-        raise FileNotFoundError(f"Soil depth raster not found: {soil_depth_path}")
 
-    print("Loading Soil Depth Raster...", end="")
-    with rasterio.open(soil_depth_path) as src:
-        depth = src.read(1).astype(float)
-    print(" Complete.")
+    if soil_depth_path.exists():
+        print("Loading Soil Depth Raster...", end="")
+        with rasterio.open(soil_depth_path) as src:
+            depth = src.read(1).astype(float)
+        print(" Complete.")
+
+    else:
+        # Run Nonlinear Hillslope Evolution Model (Roering, 2008)
+        depth = soil_depth_model(z, x_cellsize, cfg.get("soil_depth"))
+
+        # Save Soil Depth Raster (Raw Model Output, Before Depth Limit)
+        soil_depth_path.parent.mkdir(parents=True, exist_ok=True)
+        save_raster(soil_depth_path, depth, profile)
+        print("Saved:", soil_depth_path)
 
     # Set Upper Limit for Colluvium Depth
     depth_max = init_cfg["colluvium_depth_max"]

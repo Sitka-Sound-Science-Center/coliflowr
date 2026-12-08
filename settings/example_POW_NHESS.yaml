@@ -19,6 +19,18 @@ paths:
   modeled_points_override: data/POW2026_5m_soil_series_strength_4.9kparoots.csv # optional: use these modeled initiation points instead of the Python initiation output (leave blank to use Python)
   output_directory: outputs/POW2026_20261110_second_verification # path to the output directory where results will be saved
 
+# Soil Depth Model (Roering, 2008); runs only if the soil_depth raster in paths does not exist
+# Any entry left blank uses the default from soil_depth.m
+soil_depth:
+  end_time: 5000                 # simulation length (yr); runs to end_time + 500, as in MATLAB
+  time_step: 1                   # yr
+  initial_depth: 1.0             # starting soil depth everywhere (m)
+  transport_coefficient: 0.005   # K
+  critical_gradient: 1.25        # Sc
+  production_rate: 0.0003        # Po, maximum soil production rate (m/yr)
+  production_decay: 3            # mu (1/m)
+  density_ratio: 2.0             # rock-to-soil density ratio
+
 # Initiation Parameters
 initiation:
   recompute: false   # true: rerun initiation | false: reuse existing initiation_points.csv if present
