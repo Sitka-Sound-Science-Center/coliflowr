@@ -44,6 +44,15 @@ def matlab_laplacian(z, dx):
     return lap
 
 
+def apply_max_depth(depth, max_depth):
+    """Set any soil depth greater than max_depth (m) to max_depth. None = no limit."""
+    if max_depth is None:
+        return depth
+    depth = depth.copy()
+    depth[depth > max_depth] = max_depth   # NaNs are unchanged
+    return depth
+
+
 def soil_depth_model(z, x_cellsize, sd_cfg=None):
     """Run the nonlinear hillslope evolution model and return soil depth (m).
 
@@ -69,6 +78,7 @@ def soil_depth_model(z, x_cellsize, sd_cfg=None):
         "depth_K_alpha": 0.007,          # backalpha
         "depth_K_beta": -2,              # backbeta
         "progress_interval": 100,        # print progress every this many steps
+        "max_depth": None,               # upper limit on soil depth (m); None = no limit
     }
     if sd_cfg is not None:
         p.update({k: v for k, v in sd_cfg.items() if v is not None})
@@ -145,6 +155,9 @@ def soil_depth_model(z, x_cellsize, sd_cfg=None):
 
     # Output
     soil_depth = z - zrock
+
+    # Set Upper Limit for Soil Depth
+    soil_depth = apply_max_depth(soil_depth, p["max_depth"])
     print(f"Soil depth model complete in {(timer.time() - start) / 60:.1f} min.")
 
     return soil_depth

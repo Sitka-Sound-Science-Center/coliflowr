@@ -30,12 +30,12 @@ soil_depth:
   production_rate: 0.0003        # Po, maximum soil production rate (m/yr)
   production_decay: 3            # mu (1/m)
   density_ratio: 2.0             # rock-to-soil density ratio
+  max_depth: 1.5                 # upper limit on soil depth (m); deeper cells are set to this value
 
 # Initiation Parameters
 initiation:
   recompute: false   # true: rerun initiation | false: reuse existing initiation_points.csv if present
   root_cohesion: 4.9 # root cohesion (kPa)
-  colluvium_depth_max: 1.5 # upper limit for colluvium depth (m)
   gamma_w: 9.81 # unit weight of water (kN/m^3)
   # Optional: Uniform Soil Parameter (if not using soil lookup table and soil ID raster).
   # If defined, these values will override the soil lookup table and soil ID raster.

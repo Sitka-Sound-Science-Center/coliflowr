@@ -18,7 +18,7 @@ from scipy.optimize import curve_fit
 from model.slope_and_aspect import slope_aspect
 from model.infinite_slope import infinite_slope
 from model.raster_io import save_raster
-from model.soil_depth import soil_depth_model
+from model.soil_depth import soil_depth_model, apply_max_depth
 
 
 def logistic(x, L, k, x0):
@@ -69,16 +69,21 @@ def load_initiation_inputs(cfg):
 
     else:
         # Run Nonlinear Hillslope Evolution Model (Roering, 2008)
-        depth = soil_depth_model(z, x_cellsize, cfg.get("soil_depth"))
+        depth = soil_depth_model(z, x_cellsize, cfg.get("soil_depth"))   # includes max_depth
 
-        # Save Soil Depth Raster (Raw Model Output, Before Depth Limit)
+        # Save Soil Depth Raster (After Depth Limit)
         soil_depth_path.parent.mkdir(parents=True, exist_ok=True)
         save_raster(soil_depth_path, depth, profile)
         print("Saved:", soil_depth_path)
 
     # Set Upper Limit for Colluvium Depth
-    depth_max = init_cfg["colluvium_depth_max"]
-    depth[depth > depth_max] = depth_max
+    # (Also applied to loaded rasters, which may have been saved before the limit)
+    # Uses soil_depth: max_depth; falls back to the older initiation: colluvium_depth_max
+    sd_cfg = cfg.get("soil_depth") or {}
+    depth_max = sd_cfg.get("max_depth")
+    if depth_max is None:
+        depth_max = init_cfg.get("colluvium_depth_max")
+    depth = apply_max_depth(depth, depth_max)
 
     ## Load Topographic Wetness Index (TWI) Raster
     with rasterio.open(paths["twi"]) as src:
