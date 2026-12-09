@@ -22,10 +22,10 @@ Mathews, N. W., Roering, J. J., Johnson, A. C., Silva, L., McKay, S., and Bell, 
 ## Installation
 coliflowr requires Python 3.12 and Grfin Tools (Reid et al., 2025), which uses TauDEM.
 
-1. Install Grfin Tools and TauDEM following the [Grfin Tools user guide]([link]). Check that `grfintools` runs from a terminal.
+1. Install Grfin Tools and TauDEM following the [Grfin Tools user guide](https://code.usgs.gov/grfintools/grfintools). Check that `grfintools` runs from a terminal.
 2. Clone this repository:
    ```
-   git clone https://github.com/[organization]/coliflowr.git
+   git clone https://github.com/Sitka-Sound-Science-Center/coliflowr.git
    cd coliflowr
    ```
 3. Create and activate the conda environment:
@@ -39,7 +39,7 @@ TauDEM installs its own copy of GDAL, which can conflict with the GDAL used by r
 ## Running the Model
 Run the full workflow from the repository folder with a configuration file:
 ```
-python run.py settings/example_POW_NHESS.yaml
+python run.py settings/template.yaml
 ```
 Each step reuses existing outputs when they are found, unless its `recompute` option is set to `true`.
 
@@ -59,7 +59,7 @@ All rasters must share the same grid (cell size, extent, and coordinate system) 
 | `inventory_volumes_grfin` | CSV | Inventory initiation points with volumes (x, y, volume; no header), used as Grfin Tools inputs. |
 | `watershed` | Shapefile (polygons) | Watersheds for calibration (e.g., HUC14). |
 
-Example input data for Prince of Wales Island, Alaska, are available at [Zenodo DOI]. CSV files are included in `data/`.
+Example input data for Prince of Wales Island, Alaska, are available [here](https://zenodo.org/records/23681876). Input data should be copied into the `data/` folder. CSV files are included in `data/`.
 
 ## Configuration File
 Each model run is controlled by a YAML configuration file in `settings/`. Copy `settings/template.yaml` to start a new run. Any soil depth parameter left blank uses its default value.
