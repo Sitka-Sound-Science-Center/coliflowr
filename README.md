@@ -95,9 +95,9 @@ All outputs are written to the output directory given in the configuration file.
 ## Repository Structure
 ```
 coliflowr/
-├── run.py              # runs the full workflow
-├── environment.yaml    # conda environment
-├── model/              # model code
+├── run.py                  # runs the full workflow
+├── environment.yaml        # conda environment
+├── model/                  # model code
 │   ├── soil_depth.py       # colluvium depth (Roering, 2008)
 │   ├── initiation.py       # slope stability and initiation points
 │   ├── infinite_slope.py   # infinite slope factor of safety
@@ -107,11 +107,11 @@ coliflowr/
 │   ├── growth_zones.py     # exaggerated runout and growth zones
 │   ├── scenarios.py        # runout scenarios
 │   └── calibration.py      # watershed calibration and calibrated maps
-├── settings/           # configuration files
-├── data/               # input data
-├── notebooks/          # figures
-├── outputs/            # model outputs
-└── img/                # README images
+├── settings/               # configuration files
+├── data/                   # input data
+├── notebooks/              # figures
+├── outputs/                # model outputs
+└── img/                    # README images
 ```
 
 ## References
